@@ -107,6 +107,7 @@ async function filmer(navigateur, nom, script, sortie) {
 const noms = process.argv[2] ? [process.argv[2]] : Object.keys(SCRIPTS);
 const navigateur = await chromium.launch(OPTIONS_NAVIGATEUR);
 mkdirSync('tmp', { recursive: true });
+mkdirSync('output', { recursive: true });
 
 const versions = noms.flatMap((nom) => [
   { nom, sortie: nom, dossier: `voix-humaine/${nom}` },
@@ -160,7 +161,7 @@ for (const { nom: cle, sortie: nom, dossier } of versions) {
   const melange = `${voix};[1:a]volume=${VOLUME_MUSIQUE}[m];[m]${pistes.map((_, k) => `[v${k}]`).join('')}` +
     `amix=inputs=${pistes.length + 1}:normalize=0,alimiter=limit=0.95[a]`;
   ffmpeg(['-i', muette, '-i', musique, ...entrees, '-filter_complex', melange, '-map', '0:v', '-map', '[a]',
-    '-c:v', 'copy', '-c:a', 'aac', '-b:a', '128k', '-movflags', '+faststart', '-shortest', `${nom}.mp4`]);
-  console.log(`${nom}.mp4 : ${t.toFixed(1)} s, voix humaine ${humaines}/${pistes.length}, fabrique en ${((Date.now() - debut) / 1000).toFixed(0)} s`);
+    '-c:v', 'copy', '-c:a', 'aac', '-b:a', '128k', '-movflags', '+faststart', '-shortest', `output/${nom}.mp4`]);
+  console.log(`output/${nom}.mp4 : ${t.toFixed(1)} s, voix humaine ${humaines}/${pistes.length}, fabrique en ${((Date.now() - debut) / 1000).toFixed(0)} s`);
 }
 await navigateur.close();

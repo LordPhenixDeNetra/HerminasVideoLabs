@@ -30,6 +30,7 @@
   .carte { background: var(--carte); border-radius: 40px; padding: 40px 46px; display: flex; gap: 34px;
     align-items: center; font-size: 58px; font-weight: 700; line-height: 1.15; border: 3px solid rgba(255,255,255,.12); }
   .carte .ic { font-size: 100px; }
+  .alerte-bandeau .ico { margin-right: 14px; vertical-align: -6px; }
   .alerte-bandeau { align-self: flex-start; background: #E5372C; color: #fff; font-size: 64px; font-weight: 800;
     padding: 18px 40px; border-radius: 24px; letter-spacing: 4px; }
   .fin { align-items: center; text-align: center; justify-content: flex-start; padding-top: 360px; }
@@ -109,17 +110,21 @@ const estIcone = (n) => /^[a-z0-9-]+$/.test(n ?? '');
 const icone = (n) => estIcone(n) ? `<span class="ico" style="--m:url(/node_modules/lucide-static/icons/${n}.svg)"></span>` : n;
 // Titre : le passage entre *etoiles* est surligne.
 const titre = (t) => (t ?? '').replace(/\*([^*]+)\*/g, '<span class="surligne">$1</span>');
+// Grande icone d'une scene : pastille Lucide, ou emoji pour les anciens scripts.
+const grandeIcone = (n) => estIcone(n) ? `<div class="pastille grande">${icone(n)}</div>` : n;
 
 function html(s) {
   const el = (cls, contenu, delai, effet = 'monte') => `<div class="el ${cls}" data-d="${delai}" data-e="${effet}">${contenu}</div>`;
   switch (s.type) {
     case 'titre':
-      return (s.bandeau ? el('alerte-bandeau', s.bandeau, 0, 'pop') : '') +
-        el('icone', s.icone, 0.1, 'pop') + el('petit', s.surtitre, 0.35) + el('titre', s.titre, 0.5) +
+      return (s.bandeau ? el('alerte-bandeau', `${icone('triangle-alert')}${s.bandeau}`, 0, 'pop') : '') +
+        el(estIcone(s.icone) ? '' : 'icone', grandeIcone(s.icone), 0.1, 'pop') + el('petit', s.surtitre, 0.35) +
+        el('titre', titre(s.titre), 0.5) +
         (s.sous ? el('texte', s.sous, 0.8) : '');
     case 'etape':
-      return el('', `<span class="num">${s.num}</span>`, 0, 'pop') + el('icone', s.icone, 0.15, 'pop') +
-        el('titre', s.titre, 0.35) + s.lignes.map((l, i) => el('texte', l, 0.7 + i * 0.45)).join('');
+      return el('', `<span class="num">${s.num}</span>`, 0, 'pop') +
+        el(estIcone(s.icone) ? '' : 'icone', grandeIcone(s.icone), 0.15, 'pop') +
+        el('titre', titre(s.titre), 0.35) + s.lignes.map((l, i) => el('texte', l, 0.7 + i * 0.45)).join('');
     case 'liste':
       if (estIcone(s.icone)) {  // nouveau style : pastilles d'icones et cartes contrastees
         return el('', `<div class="pastille grande">${icone(s.icone)}</div>`, 0, 'pop') + el('titre', titre(s.titre), 0.2) +
@@ -129,15 +134,15 @@ function html(s) {
       return el('icone', s.icone, 0, 'pop') + el('titre', s.titre, 0.2) +
         s.items.map((it, i) => el('carte', `<span class="ic">${it[0]}</span><span>${it[1]}</span>`, 0.7 + i * (s.pas ?? 1.1), 'droite')).join('');
     case 'espacement':
-      return el('', `<span class="num">${s.num}</span>`, 0, 'pop') + el('titre', s.titre, 0.15) +
+      return el('', `<span class="num">${s.num}</span>`, 0, 'pop') + el('titre', titre(s.titre), 0.15) +
         `<svg class="el" data-d="0.4" data-e="fondu" viewBox="0 0 920 760" width="920" height="760" id="grille"></svg>` +
         s.lignes.map((l, i) => el('texte', l, 1.6 + i * 0.5)).join('');
     case 'photo':
-      return el('cadre-photo', `<img class="kb" src="${s.photo}">`, 0, 'pop') + el('titre', s.titre, 0.35) +
+      return el('cadre-photo', `<img class="kb" src="${s.photo}">`, 0, 'pop') + el('titre', titre(s.titre), 0.35) +
         (s.texte ? el('texte', s.texte, 0.7) : '') + el('credit', s.credit, 0.9, 'fondu');
     case 'scene3d':  // fond : images du plan 3D (s.images = { dossier, n }), ajoutees par filmer.mjs
       return `<img class="fond3d"><div class="voile"></div>` + (s.surtitre ? el('petit', s.surtitre, 0.15) : '') +
-        el('titre', s.titre, 0.3);
+        el('titre', titre(s.titre), 0.3);
     case 'chiffre':
       return el('icone', s.icone, 0, 'pop') + el('petit', s.prefixe ?? '', 0.2) +
         el('chiffre', `<span class="compteur" data-v="${s.valeur}">0</span>${s.suffixe ?? ''}`, 0.3, 'pop') + el('texte', s.texte, 0.9);
@@ -170,7 +175,8 @@ function construire(script) {
   if (g) {  // plants d'oignon : 4 lignes espacees de 15 cm, plants tous les 10 cm
     let points = '';
     for (let r = 0; r < 4; r++) for (let c = 0; c < 6; c++)
-      points += `<text class="plant" data-k="${r * 6 + c}" x="${110 + c * 140}" y="${150 + r * 170}" font-size="80" text-anchor="middle">🧅</text>`;
+      points += `<g class="plant" data-k="${r * 6 + c}"><circle cx="${110 + c * 140}" cy="${125 + r * 170}" r="34" fill="#E8A93F"/>` +
+        `<path d="M${110 + c * 140} ${92 + r * 170} q -14 -40 0 -62 q 14 22 0 62" fill="#7CC36A"/></g>`;
     g.innerHTML = points +
       `<line x1="40" y1="120" x2="40" y2="290" stroke="#E8A93F" stroke-width="8"/><text x="60" y="235" font-size="44">15 cm</text>` +
       `<line x1="110" y1="720" x2="250" y2="720" stroke="#E8A93F" stroke-width="8"/><text x="130" y="700" font-size="44">10 cm</text>`;

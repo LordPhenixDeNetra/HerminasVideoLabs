@@ -19,6 +19,8 @@ node filmer.mjs                          # toutes les vidéos de scripts.mjs
 node filmer.mjs alerte-chenille-legionnaire
 ```
 
+Les vidéos produites vont dans `output/` (non versionné).
+
 ## Fichiers
 
 | Fichier | Rôle |
