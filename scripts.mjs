@@ -1,0 +1,80 @@
+// Scripts des 2 exemples (EXEMPLES : contenu agronomique a faire valider par un agronome avant toute diffusion).
+// `voix` : texte lu par la voix off ; la duree de la scene s'allonge si la voix est plus longue.
+const CREDIT_WEE_HONG = 'Photo : Wee Hong · CC BY-SA 4.0 · Wikimedia Commons';
+
+export const SCRIPTS = {
+  'fiche-express-oignon': {
+    theme: 'fiche',
+    musique: 'enjouee',
+    scenes: [
+      { type: 'titre', duree: 3.5, icone: '🧅', surtitre: 'Fiche express', titre: 'Réussir l’oignon', sous: 'en 1 minute', boomy: 'hello',
+        voix: 'Réussir l’oignon, en une minute ! Suivez-moi.' },
+      { type: 'etape', duree: 4, num: 1, icone: '🌱', titre: 'Pépinière', lignes: ['45 jours en pépinière', 'Repiquez à 15 cm de haut'], boomy: 'watering',
+        voix: 'Un : la pépinière. Laissez les plants quarante-cinq jours, puis repiquez-les quand ils font quinze centimètres.' },
+      { type: 'espacement', duree: 4.5, num: 2, titre: 'Espacement', lignes: ['15 cm entre les lignes', '10 cm entre les plants'],
+        voix: 'Deux : l’espacement. Quinze centimètres entre les lignes, dix centimètres entre les plants.' },
+      { type: 'etape', duree: 4, num: 3, icone: '🧺', titre: 'Fumure', lignes: ['Fumier avant de planter', 'Engrais en 2 ou 3 fois'],
+        voix: 'Trois : la fumure. Du fumier avant de planter, puis l’engrais en deux ou trois fois.' },
+      { type: 'etape', duree: 4, num: 4, icone: '💧', titre: 'Arrosage', lignes: ['Souvent, peu à la fois', 'Arrêtez 2 semaines', 'avant la récolte'], boomy: 'watering',
+        voix: 'Quatre : l’arrosage. Souvent, mais peu à la fois. Et arrêtez deux semaines avant la récolte.' },
+      { type: 'etape', duree: 4, num: 5, icone: '🍂', titre: 'Récolte', lignes: ['Quand 7 feuilles sur 10', 'sont couchées'], boomy: 'harvest',
+        voix: 'Cinq : la récolte. Quand sept feuilles sur dix sont couchées, c’est le moment !' },
+      { type: 'etape', duree: 4, num: 6, icone: '☀️', titre: 'Séchage', lignes: ['10 jours à l’ombre', 'puis stockez au sec'],
+        voix: 'Six : le séchage. Dix jours à l’ombre, puis stockez au sec.' },
+      { type: 'fin', duree: 3.5, titre: 'AgroBoom', texte: 'La fiche complète est dans l’app', boomy: 'main',
+        voix: 'La fiche complète est dans l’application AgroBoom.' },
+    ],
+  },
+  'alerte-chenille-legionnaire': {
+    theme: 'alerte',
+    musique: 'grave',
+    scenes: [
+      { type: 'titre', duree: 3.5, bandeau: '⚠ ALERTE', icone: '🐛', surtitre: 'Ravageur du maïs', titre: 'Chenille légionnaire', boomy: 'diagnosis',
+        voix: 'Alerte ! La chenille légionnaire attaque le maïs.' },
+      { type: 'photo', duree: 4, photo: 'photos/chenille.jpg', titre: 'La voici', texte: 'Un « Y » clair sur la tête', credit: CREDIT_WEE_HONG,
+        voix: 'La voici. Regardez bien sa tête : elle porte un Y clair.' },
+      { type: 'liste', duree: 6.5, icone: '🔍', titre: 'Comment la reconnaître ?', pas: 1.8, items: [
+        ['🍃', 'Trous et déchirures sur les jeunes feuilles'],
+        ['🟤', 'Sciure au cœur de la plante'],
+        ['🐛', 'Un « Y » clair sur la tête'],
+      ], voix: 'Comment la reconnaître ? Des trous et des déchirures sur les jeunes feuilles. De la sciure au cœur de la plante. Et ce Y clair sur la tête.' },
+      { type: 'photo', duree: 4, photo: 'photos/coeur.jpg', titre: 'Elle se cache', texte: 'au cœur du plant', credit: CREDIT_WEE_HONG,
+        voix: 'Elle se cache au cœur du plant, là où sortent les nouvelles feuilles.' },
+      { type: 'etape', duree: 4, num: '!', icone: '⏱️', titre: 'Agissez tôt', lignes: ['Inspectez vos jeunes plants', '2 fois par semaine'], boomy: 'diagnosis',
+        voix: 'Agissez tôt : inspectez vos jeunes plants deux fois par semaine.' },
+      { type: 'liste', duree: 6, icone: '✋', titre: 'Gestes simples', pas: 1.8, items: [
+        ['👆', 'Écrasez œufs et chenilles'],
+        ['🪣', 'Sable ou cendre dans le cœur du plant'],
+        ['🌿', 'Produit à base de neem si besoin'],
+      ], voix: 'Les gestes simples : écrasez les œufs et les chenilles. Mettez du sable ou de la cendre dans le cœur du plant. Et si besoin, un produit à base de neem.' },
+      { type: 'etape', duree: 4.5, num: '✕', icone: '🚫', titre: 'Pas de pesticide interdit', lignes: ['Demandez conseil', 'à un technicien agricole'],
+        voix: 'Surtout, pas de pesticide interdit. Demandez conseil à un technicien agricole.' },
+      { type: 'fin', duree: 3.5, titre: 'AgroBoom', texte: 'Signalez une attaque dans l’app', boomy: 'main',
+        voix: 'Vous voyez une attaque ? Signalez-la dans l’application AgroBoom.' },
+    ],
+  },
+  'goutte-a-goutte': {
+    theme: 'eau',
+    musique: 'enjouee',
+    fond3d: { plan: 'reseau', p: 0.85 },
+    scenes: [
+      { type: 'scene3d', plan: 'parcelle-seche', duree: 4, surtitre: 'Irrigation', titre: 'Moins d’eau, plus de récolte ?',
+        voix: 'Moins d’eau, plus de récolte ? Avec le goutte-à-goutte, c’est possible.' },
+      { type: 'liste', ton: 'mauvais', duree: 6, icone: 'paint-bucket', titre: 'Arroser *à la volée*', pas: 1.6, items: [
+        ['sun', 'L’eau s’évapore au soleil'],
+        ['waves', 'Elle ruisselle loin des racines'],
+        ['trending-down', 'Plus de la moitié est perdue'],
+      ], voix: 'Arroser à la volée, c’est gaspiller. L’eau s’évapore au soleil, elle ruisselle loin des racines : plus de la moitié est perdue.' },
+      { type: 'scene3d', plan: 'reseau', duree: 6, surtitre: 'Le système', titre: 'Le goutte-à-goutte',
+        voix: 'Le goutte-à-goutte, c’est un réservoir, une conduite principale, et des gaines percées de goutteurs, posées le long de chaque rang.' },
+      { type: 'scene3d', plan: 'goutteur', duree: 6, surtitre: 'Au plus près', titre: 'Juste au pied du plant',
+        voix: 'Chaque goutteur donne l’eau goutte à goutte, juste là où la racine boit. Le sol reste humide, sans gaspillage.' },
+      { type: 'comparaison', duree: 5, titre: 'Même récolte, *moitié moins d’eau*', max: 100,
+        gauche: { titre: 'À la volée', litres: 100, perdus: 50 }, droite: { titre: 'Goutte-à-goutte', litres: 50 },
+        note: 'Pour arroser les mêmes plants',
+        voix: 'Résultat : jusqu’à moitié moins d’eau, et des plants qui poussent mieux.' },
+      { type: 'fin', duree: 3.5, titre: 'AgroBoom', texte: 'Calculez le coût dans « Mes projets »', boomy: 'watering',
+        voix: 'Calculez le coût de votre installation dans Mes projets, sur l’application AgroBoom.' },
+    ],
+  },
+};

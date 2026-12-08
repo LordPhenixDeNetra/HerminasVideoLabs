@@ -1,0 +1,9 @@
+node_modules/
+.venv/
+tmp/
+voix-humaine/
+voix-essais/
+/*.mp4
+/*.jpg
+/*.wav
+3d/rendu/

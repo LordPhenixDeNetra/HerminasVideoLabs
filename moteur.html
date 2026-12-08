@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; font-family: Manrope, 'Segoe UI', sans-serif; }
+  body { background: var(--fond1); color: #fff; }
+  .theme-fiche { --fond1: #0E4A2A; --fond2: #1B7A46; --accent: #E8A93F; --carte: rgba(255,255,255,.10); }
+  .theme-alerte { --fond1: #2A0E0B; --fond2: #6E1E17; --accent: #FF8A3D; --carte: rgba(255,255,255,.09); }
+  .theme-eau { --fond1: #0B3550; --fond2: #1E7FA8; --accent: #FFD166; --carte: rgba(255,255,255,.10); }
+  #fond { position: absolute; inset: 0; background: linear-gradient(160deg, var(--fond2), var(--fond1) 70%); }
+  .bulle { position: absolute; border-radius: 50%; filter: blur(60px); opacity: .35; background: var(--accent); }
+  #progres { position: absolute; top: 70px; left: 60px; right: 60px; display: flex; gap: 10px; z-index: 5; }
+  #progres div { flex: 1; height: 8px; border-radius: 4px; background: rgba(255,255,255,.25); overflow: hidden; }
+  #progres span { display: block; height: 100%; width: 0; background: #fff; }
+  #exemple { position: absolute; top: 110px; right: 60px; z-index: 5; font-size: 26px; font-weight: 700;
+    padding: 8px 18px; border-radius: 30px; background: rgba(0,0,0,.35); letter-spacing: .5px; }
+  .scene { position: absolute; inset: 0; padding: 260px 80px 200px; display: flex; flex-direction: column;
+    justify-content: center; gap: 46px; opacity: 0; }
+  .el { will-change: transform, opacity; }
+  .icone { font-size: 230px; line-height: 1; }
+  .petit { font-size: 46px; font-weight: 700; color: var(--accent); text-transform: uppercase; letter-spacing: 3px; }
+  .titre { font-size: 112px; font-weight: 800; line-height: 1.02; }
+  .texte { font-size: 66px; font-weight: 700; line-height: 1.15; }
+  .num { display: inline-flex; align-items: center; justify-content: center; width: 120px; height: 120px;
+    border-radius: 60px; background: var(--accent); color: #1b1b1b; font-size: 70px; font-weight: 800; }
+  .carte { background: var(--carte); border-radius: 40px; padding: 40px 46px; display: flex; gap: 34px;
+    align-items: center; font-size: 58px; font-weight: 700; line-height: 1.15; border: 3px solid rgba(255,255,255,.12); }
+  .carte .ic { font-size: 100px; }
+  .alerte-bandeau { align-self: flex-start; background: #E5372C; color: #fff; font-size: 64px; font-weight: 800;
+    padding: 18px 40px; border-radius: 24px; letter-spacing: 4px; }
+  .fin { align-items: center; text-align: center; justify-content: flex-start; padding-top: 360px; }
+  .fin .logo { width: 360px; height: 360px; border-radius: 80px; box-shadow: 0 24px 60px rgba(0,0,0,.35); }
+  svg text { font-family: Manrope, sans-serif; font-weight: 800; fill: #fff; }
+  .cadre-photo { width: 920px; height: 1000px; border-radius: 48px; overflow: hidden; border: 6px solid rgba(255,255,255,.85);
+    box-shadow: 0 30px 70px rgba(0,0,0,.45); }
+  .cadre-photo img { width: 100%; height: 100%; object-fit: cover; transform-origin: 50% 50%; }
+  .credit { font-size: 26px; font-weight: 500; opacity: .75; }
+  .scene.avec-boomy { justify-content: flex-start; padding-top: 300px; }
+  /* Scene 3D : images rendues par Three.js en fond, voile sombre en haut et en bas pour la lisibilite du texte. */
+  .scene.s3d { justify-content: flex-start; padding-top: 230px; }
+  .fond3d { position: absolute; inset: 0; width: 1080px; height: 1920px; object-fit: cover; }
+  .voile { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.6) 0%, rgba(0,0,0,0) 30%,
+    rgba(0,0,0,0) 62%, rgba(0,0,0,.55) 100%); }
+  .s3d .el { position: relative; }
+  .s3d .titre { font-size: 96px; text-shadow: 0 6px 28px rgba(0,0,0,.55); }
+  #soustitre { position: absolute; left: 60px; right: 60px; bottom: 240px; z-index: 6; text-align: center;
+    font-size: 60px; font-weight: 800; line-height: 1.25; }
+  #soustitre span { background: rgba(0,0,0,.6); padding: 10px 24px; border-radius: 20px; box-decoration-break: clone;
+    -webkit-box-decoration-break: clone; }
+  .chiffre { font-size: 250px; font-weight: 800; color: var(--accent); line-height: 1; }
+  /* Fond des scenes 2D : une image du champ 3D, floutee et assombrie (meme univers que les plans 3D). */
+  #fondimg { position: absolute; inset: -80px; background-size: cover; background-position: center;
+    filter: blur(20px) brightness(.42) saturate(1.15); display: none; }
+  body.avec-fond #fondimg { display: block; }
+  body.avec-fond #fond, body.avec-fond .bulle { display: none; }
+  .surligne { color: var(--accent); }
+  /* Icones Lucide (vectorielles, blanches ou foncees selon la pastille) */
+  .ico { display: inline-block; width: 1em; height: 1em; background: currentColor;
+    -webkit-mask: var(--m) center / contain no-repeat; mask: var(--m) center / contain no-repeat; }
+  .pastille { width: 116px; height: 116px; border-radius: 34px; display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; background: var(--accent); color: #10202a; font-size: 66px; }
+  .pastille.grande { width: 200px; height: 200px; border-radius: 56px; font-size: 120px; box-shadow: 0 20px 50px rgba(0,0,0,.35); }
+  .carte2 { display: flex; gap: 36px; align-items: center; background: rgba(6,18,26,.74); border-radius: 36px;
+    padding: 32px 40px 32px 32px; border-left: 12px solid var(--accent); font-size: 54px; font-weight: 800; line-height: 1.15;
+    box-shadow: 0 20px 50px rgba(0,0,0,.35); }
+  .mauvais .pastille { background: #E5534B; color: #fff; }
+  .mauvais .carte2 { border-left-color: #E5534B; }
+  .mauvais .surligne { color: #FF8A80; }
+  /* Comparaison : deux reservoirs qui se remplissent */
+  .duo { display: flex; gap: 70px; justify-content: center; align-items: flex-end; }
+  .colonne { display: flex; flex-direction: column; align-items: center; gap: 22px; }
+  .etiq { font-size: 46px; font-weight: 800; text-align: center; }
+  .etiq.rouge { color: #FF8A80; }
+  .reservoir { width: 360px; height: 760px; border-radius: 56px; border: 8px solid rgba(255,255,255,.85); position: relative;
+    overflow: hidden; background: rgba(255,255,255,.07); box-shadow: 0 30px 60px rgba(0,0,0,.35); }
+  .eau, .perdue { position: absolute; left: 0; right: 0; bottom: 0; height: 0; }
+  .eau { background: linear-gradient(#63c9f2, #1772ad); color: #63c9f2; }
+  .perdue { background: repeating-linear-gradient(135deg, rgba(255,138,128,.55) 0 18px, rgba(255,138,128,.25) 18px 36px);
+    color: rgba(255,138,128,.55); }
+  .eau::before, .perdue::before { content: ''; position: absolute; left: -40px; right: -40px; top: -22px; height: 44px;
+    background: radial-gradient(circle at 30px -6px, transparent 26px, currentColor 27px) var(--vague, 0) 0 / 60px 44px repeat-x; }
+  .mention { position: absolute; left: 0; right: 0; text-align: center; font-size: 40px; font-weight: 800; opacity: 0; }
+  .litres { font-size: 92px; font-weight: 800; line-height: 1; }
+  .boomy { position: absolute; right: 30px; bottom: 120px; height: 600px; filter: drop-shadow(0 30px 40px rgba(0,0,0,.35));
+    transform-origin: 50% 100%; }
+</style>
+</head>
+<body>
+<div id="fond"></div>
+<div id="fondimg"></div>
+<div class="bulle" id="b1" style="width:700px;height:700px"></div>
+<div class="bulle" id="b2" style="width:520px;height:520px"></div>
+<div id="progres"></div>
+<div id="exemple">EXEMPLE · contenu à valider</div>
+<div id="scenes"></div>
+<div id="soustitre"></div>
+<script>
+// Moteur de rendu image par image : window.renderAt(t) dessine la video a l'instant t (secondes).
+const ENTREE = 0.55, SORTIE = 0.35, IPS = 30;
+const ease = (p) => 1 - Math.pow(1 - Math.min(1, Math.max(0, p)), 3);
+const rebond = (p) => { p = Math.min(1, Math.max(0, p)); return 1 + 2.2 * Math.pow(p - 1, 3) + 1.2 * Math.pow(p - 1, 2); };
+
+// Une icone est un nom Lucide (« sun », « waves »…) ; sinon c'est un emoji (anciens scripts).
+const estIcone = (n) => /^[a-z0-9-]+$/.test(n ?? '');
+const icone = (n) => estIcone(n) ? `<span class="ico" style="--m:url(/node_modules/lucide-static/icons/${n}.svg)"></span>` : n;
+// Titre : le passage entre *etoiles* est surligne.
+const titre = (t) => (t ?? '').replace(/\*([^*]+)\*/g, '<span class="surligne">$1</span>');
+
+function html(s) {
+  const el = (cls, contenu, delai, effet = 'monte') => `<div class="el ${cls}" data-d="${delai}" data-e="${effet}">${contenu}</div>`;
+  switch (s.type) {
+    case 'titre':
+      return (s.bandeau ? el('alerte-bandeau', s.bandeau, 0, 'pop') : '') +
+        el('icone', s.icone, 0.1, 'pop') + el('petit', s.surtitre, 0.35) + el('titre', s.titre, 0.5) +
+        (s.sous ? el('texte', s.sous, 0.8) : '');
+    case 'etape':
+      return el('', `<span class="num">${s.num}</span>`, 0, 'pop') + el('icone', s.icone, 0.15, 'pop') +
+        el('titre', s.titre, 0.35) + s.lignes.map((l, i) => el('texte', l, 0.7 + i * 0.45)).join('');
+    case 'liste':
+      if (estIcone(s.icone)) {  // nouveau style : pastilles d'icones et cartes contrastees
+        return el('', `<div class="pastille grande">${icone(s.icone)}</div>`, 0, 'pop') + el('titre', titre(s.titre), 0.2) +
+          s.items.map((it, i) => el('carte2', `<div class="pastille">${icone(it[0])}</div><span>${it[1]}</span>`,
+            0.7 + i * (s.pas ?? 1.1), 'droite')).join('');
+      }
+      return el('icone', s.icone, 0, 'pop') + el('titre', s.titre, 0.2) +
+        s.items.map((it, i) => el('carte', `<span class="ic">${it[0]}</span><span>${it[1]}</span>`, 0.7 + i * (s.pas ?? 1.1), 'droite')).join('');
+    case 'espacement':
+      return el('', `<span class="num">${s.num}</span>`, 0, 'pop') + el('titre', s.titre, 0.15) +
+        `<svg class="el" data-d="0.4" data-e="fondu" viewBox="0 0 920 760" width="920" height="760" id="grille"></svg>` +
+        s.lignes.map((l, i) => el('texte', l, 1.6 + i * 0.5)).join('');
+    case 'photo':
+      return el('cadre-photo', `<img class="kb" src="${s.photo}">`, 0, 'pop') + el('titre', s.titre, 0.35) +
+        (s.texte ? el('texte', s.texte, 0.7) : '') + el('credit', s.credit, 0.9, 'fondu');
+    case 'scene3d':  // fond : images du plan 3D (s.images = { dossier, n }), ajoutees par filmer.mjs
+      return `<img class="fond3d"><div class="voile"></div>` + (s.surtitre ? el('petit', s.surtitre, 0.15) : '') +
+        el('titre', s.titre, 0.3);
+    case 'chiffre':
+      return el('icone', s.icone, 0, 'pop') + el('petit', s.prefixe ?? '', 0.2) +
+        el('chiffre', `<span class="compteur" data-v="${s.valeur}">0</span>${s.suffixe ?? ''}`, 0.3, 'pop') + el('texte', s.texte, 0.9);
+    case 'comparaison': {
+      const col = (c, rouge, delai) => el('colonne', `<div class="etiq ${rouge ? 'rouge' : ''}">${c.titre}</div>` +
+        `<div class="reservoir"><div class="eau" data-h="${(c.litres - (c.perdus ?? 0)) / s.max}"></div>` +
+        (c.perdus ? `<div class="perdue" data-h="${c.litres / s.max}" data-base="${(c.litres - c.perdus) / s.max}"></div>` +
+          `<div class="mention" data-base="${(c.litres - c.perdus) / s.max}" data-h="${c.litres / s.max}">perdus</div>` : '') +
+        `</div><div class="litres"><span class="compteur" data-v="${c.litres}">0</span> L</div>`, delai, 'monte');
+      return el('titre', titre(s.titre), 0) + el('duo', col(s.gauche, true, 0.3) + col(s.droite, false, 0.5), 0.2, 'fondu') +
+        (s.note ? el('texte', s.note, 2.4) : '');
+    }
+    case 'fin':
+      return el('', `<img class="logo\" src="assets/logo-agroboom.png">`, 0, 'pop') + el('titre', s.titre, 0.3) + el('texte', s.texte, 0.6);
+  }
+}
+
+function construire(script) {
+  document.body.className = 'theme-' + script.theme + (script.fondImage ? ' avec-fond' : '');
+  if (script.fondImage) document.getElementById('fondimg').style.backgroundImage = `url(${script.fondImage})`;
+  document.getElementById('progres').innerHTML = script.scenes.map(() => '<div><span></span></div>').join('');
+  document.getElementById('scenes').innerHTML = script.scenes.map((s) =>
+    `<div class="scene ${s.ton ?? ''} ${s.type === 'fin' ? 'fin' : ''} ${s.type === 'scene3d' ? 's3d' : ''} ${s.boomy && s.type !== 'fin' ? 'avec-boomy' : ''}">${html(s)}` +
+    (s.boomy ? `<img class="boomy" src="assets/boomy/boomy-${s.boomy}.webp">` : '') + `</div>`).join('');
+  window.SCRIPT = script;
+  let debut = 0;
+  window.DECOUPE = script.scenes.map((s) => { const d = [debut, debut + s.duree]; debut += s.duree; return d; });
+  window.DUREE = debut;
+  const g = document.getElementById('grille');
+  if (g) {  // plants d'oignon : 4 lignes espacees de 15 cm, plants tous les 10 cm
+    let points = '';
+    for (let r = 0; r < 4; r++) for (let c = 0; c < 6; c++)
+      points += `<text class="plant" data-k="${r * 6 + c}" x="${110 + c * 140}" y="${150 + r * 170}" font-size="80" text-anchor="middle">🧅</text>`;
+    g.innerHTML = points +
+      `<line x1="40" y1="120" x2="40" y2="290" stroke="#E8A93F" stroke-width="8"/><text x="60" y="235" font-size="44">15 cm</text>` +
+      `<line x1="110" y1="720" x2="250" y2="720" stroke="#E8A93F" stroke-width="8"/><text x="130" y="700" font-size="44">10 cm</text>`;
+  }
+}
+
+window.renderAt = (t) => {
+  let attente = null;
+  document.getElementById('fondimg').style.transform = `scale(${1.05 + 0.06 * t / DUREE})`;
+  let soustitre = '';
+  document.getElementById('b1').style.transform = `translate(${-200 + 120 * Math.sin(t / 3)}px, ${200 + 160 * Math.cos(t / 4)}px)`;
+  document.getElementById('b2').style.transform = `translate(${620 + 140 * Math.cos(t / 3.5)}px, ${1300 + 120 * Math.sin(t / 2.5)}px)`;
+  const barres = document.querySelectorAll('#progres span');
+  document.querySelectorAll('.scene').forEach((sc, i) => {
+    const [a, b] = DECOUPE[i];
+    barres[i].style.width = `${100 * Math.min(1, Math.max(0, (t - a) / (b - a)))}%`;
+    const visible = t >= a && t < b;
+    sc.style.opacity = visible ? 1 : 0;
+    if (!visible) return;
+    const lt = t - a, sortie = ease((lt - (b - a - SORTIE)) / SORTIE);
+    sc.style.transform = `translateY(${-50 * sortie}px)`;
+    sc.style.opacity = 1 - sortie;
+    sc.querySelectorAll('.el').forEach((el) => {
+      const p = (lt - Number(el.dataset.d)) / ENTREE;
+      const e = ease(p);
+      el.style.opacity = Math.min(1, Math.max(0, p * 1.6));
+      el.style.transform = {
+        monte: `translateY(${70 * (1 - e)}px)`,
+        droite: `translateX(${160 * (1 - e)}px)`,
+        pop: `scale(${p <= 0 ? 0.4 : rebond(p)})`,
+        fondu: 'none',
+      }[el.dataset.e];
+    });
+    // Boomy entre par le bas avec un rebond, puis se balance doucement.
+    sc.querySelectorAll('.boomy').forEach((b) => {
+      const p = (lt - 0.25) / 0.7;
+      const entree = p <= 0 ? 0 : rebond(p);
+      b.style.opacity = Math.min(1, Math.max(0, p * 2));
+      b.style.transform = `translateY(${700 * (1 - entree)}px) translateY(${14 * Math.sin(t * 3)}px) rotate(${3 * Math.sin(t * 2)}deg)`;
+    });
+    sc.querySelectorAll('.kb').forEach((img) => { img.style.transform = `scale(${1 + 0.1 * lt / (b - a)})`; });
+    const s = SCRIPT.scenes[i];
+    // Plan 3D : l'image rendue pour cet instant (on attend son chargement avant la capture).
+    sc.querySelectorAll('.fond3d').forEach((img) => {
+      const k = Math.min(s.images.n - 1, Math.floor(lt * IPS));
+      img.src = `${s.images.dossier}/${String(k).padStart(4, '0')}.jpg`;
+      attente = img.decode().catch(() => {});
+    });
+    // Reservoirs : l'eau monte (la part perdue au-dessus, hachuree), la vague ondule.
+    const niveau = ease((lt - 0.8) / 2.0);
+    sc.querySelectorAll('.eau').forEach((e) => { e.style.height = `${100 * Number(e.dataset.h) * niveau}%`; });
+    sc.querySelectorAll('.perdue').forEach((e) => {
+      e.style.bottom = `${100 * Number(e.dataset.base) * niveau}%`;
+      e.style.height = `${100 * (Number(e.dataset.h) - Number(e.dataset.base)) * niveau}%`;
+    });
+    sc.querySelectorAll('.mention').forEach((m) => {
+      m.style.bottom = `${100 * (Number(m.dataset.base) + Number(m.dataset.h)) / 2 * niveau - 3}%`;
+      m.style.opacity = Math.min(1, Math.max(0, (lt - 2.4) / 0.4));
+    });
+    sc.querySelectorAll('.eau, .perdue').forEach((e) => e.style.setProperty('--vague', `${(t * 90) % 60}px`));
+    sc.querySelectorAll('.compteur').forEach((c) => {
+      c.textContent = Math.round(Number(c.dataset.v) * (c.closest('.colonne') ? niveau : ease((lt - 0.3) / 1.6)));
+    });
+    // Sous-titres (scenes 3D) : morceaux de la phrase de la voix off, cales sur sa duree.
+    for (const m of s.sousTitres ?? []) if (lt >= m.debut && lt < m.fin) soustitre = m.texte;
+    sc.querySelectorAll('.plant').forEach((pl) => {
+      const p = (lt - 0.5 - Number(pl.dataset.k) * 0.05) / 0.3;
+      pl.style.opacity = Math.min(1, Math.max(0, p));
+    });
+  });
+  document.getElementById('soustitre').innerHTML = soustitre ? `<span>${soustitre}</span>` : '';
+  return attente;
+};
+
+window.charger = (script) => { construire(script); window.renderAt(0); };
+</script>
+</body>
+</html>
