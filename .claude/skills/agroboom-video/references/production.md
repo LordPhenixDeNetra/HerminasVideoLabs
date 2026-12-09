@@ -1,13 +1,24 @@
 # Règles de production (étape 5)
 
 ## Outils et emplacements
-- **agroboom-videos** (`N:\dev\agroboom-videos`) : script dans `scripts.mjs`, fabrication `node filmer.mjs <nom>`,
+- **agroboom-videos** (`<AGROBOOM_VIDEOS>`) : script dans `scripts.mjs`, fabrication `node filmer.mjs <nom>`,
   scènes 3D dans `3d/plans/`, voix humaines dans `voix-humaine/<nom>/NN.*` (et `<nom>-wolof/`).
-- **lemo-opuscar** (`N:\dev\lemo-opuscar`) : un dossier par film `films/<nom>/` avec `TREATMENT.md`, `brief.md`,
+- **lemo-opuscar** (`<LEMO_OPUSCAR>`) : un dossier par film `films/<nom>/` avec `TREATMENT.md`, `brief.md`,
   `lines.json`, `voix.py`, `mix.py`, `build.sh`, `CREDITS`. Suivre aussi `AGENTS.md`, `DIRECTOR.md`, `TECHNIQUE.md`
   et le `STYLE.md` du style ; lire la démo du style **après** avoir écrit le traitement, pour ses techniques seulement.
   Rendu avec Edge : `PLAYWRIGHT_CHROME="C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe"`.
-- Sortie finale : `N:\dev\agroboom-videos\output\<nom>.mp4` ; versions précédentes dans `output/archives/`.
+- Sortie finale : `<AGROBOOM_VIDEOS>\output\<nom>.mp4` ; versions précédentes dans `output/archives/`.
+- **agroboom-videos, deux pièges connus** : (1) `filmer.mjs` incruste des sous-titres dans les plans 3D par défaut →
+  `sousTitres: false` dans le script si le brief n'en veut pas dans l'image ; (2) son final ≈ −21 LUFS → remasteriser :
+  extraire le son puis `sh <LEMO_OPUSCAR>/core/render/mux.sh output/<nom>.mp4 son.wav sortie.mp4 30 0`.
+  Sous-titres séparés : `node srt.mjs <nom>` → `output/sous-titres/<nom>_fr.srt`.
+
+## Base d'éléments 3D (agroboom-videos)
+- Cultures : `3d/cultures.py` (Mil, Mais, Arachide, Niebe, Oignon, Tomate) appelé par `3d/modeles.py`
+  (`blender -b -P 3d/modeles.py` → `3d/modeles/agro.glb`) ; sols : matières `Champ`, `Craquele`, `Laterite`, `Dior`
+  (`3d/commun.js`, textures Poly Haven CC0 créditées dans `3d/ressources/CREDITS.md`).
+- Tout nouvel élément : l'ajouter à la base (Blender ou matière), refaire sa planche avec `node 3d/apercu.mjs <nom>`
+  (→ `modeles/elements/<nom>.jpg`) et l'inscrire dans le tableau des éléments de `modeles/README.md`.
 
 ## Image
 - Vertical 1080×1920, 30 i/s. Le sujet occupe au moins un tiers de la hauteur aux moments clés.
