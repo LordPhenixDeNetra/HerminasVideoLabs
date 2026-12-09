@@ -57,6 +57,9 @@ et 4 options par question (« Autre » est ajouté tout seul).
 **Q9. Musique** : enjouée (fiche, annonce) · sérieuse (alerte) · calme (méthode) · aucune.
 **Q10. Bruitages** (crayon, plume, clics, volets) : discrets, presque muets sous la voix (Recommandé) · bien présents · aucun.
 **Q11. Boomy (la mascotte)** : au début et à la fin (Recommandé) · tout du long · seulement à la fin · absent.
+**Q13. Éléments à l'écran** (modèles 3D seulement) : ceux de la base (Recommandé : déjà validés, plus rapide ; montrer
+leurs planches `modeles/elements/*.jpg`) · de nouveaux éléments à créer (dire lesquels et le temps : 30 min à 2 h
+chacun ; chaque nouvel élément rejoint ensuite la base) · un mélange des deux.
 **Q12. Fin de la vidéo** (multiSelect) : logo AgroBoom (Recommandé) · appel à l'action (lequel ?) · « contenu à valider » · aucune fin.
 
 ## Message de questions ouvertes (un seul)

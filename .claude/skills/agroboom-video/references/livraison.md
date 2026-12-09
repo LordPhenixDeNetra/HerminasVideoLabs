@@ -20,7 +20,7 @@
 - [ ] `CREDITS` complet ; crédits à l'écran si la licence l'exige.
 
 **Fichiers**
-- [ ] Vidéo copiée dans `N:\dev\agroboom-videos\output\<nom>.mp4` ; ancienne version dans `output/archives/`.
+- [ ] Vidéo copiée dans `<AGROBOOM_VIDEOS>\output\<nom>.mp4` ; ancienne version dans `output/archives/`.
 - [ ] `subtitles_fr.srt` (si demandé) ; texte de publication (si demandé).
 - [ ] Le projet se refait d'une commande ; brief à jour (statut, historique).
 
@@ -29,7 +29,7 @@ de contenu ou de forme : le dire à l'utilisateur au lieu de le trancher seul.
 
 ## Message de livraison (modèle)
 
-> **Vidéo prête : `<nom>.mp4`** (durée, format) — `N:\dev\agroboom-videos\output\<nom>.mp4`
+> **Vidéo prête : `<nom>.mp4`** (durée, format) — `<AGROBOOM_VIDEOS>\output\<nom>.mp4`
 >
 > Ce qu'on y voit : 2 ou 3 lignes.
 >

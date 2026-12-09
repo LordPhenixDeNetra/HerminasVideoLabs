@@ -1,12 +1,27 @@
 ---
 name: agroboom-video
-description: Cadrage et production des vidéos AgroBoom (outils agroboom-videos dans N:\dev\agroboom-videos et lemo-opuscar dans N:\dev\lemo-opuscar). À utiliser dès que l'utilisateur demande une vidéo, un short, une animation, un tutoriel, une fiche, une alerte ou une annonce en vidéo, une nouvelle version d'une vidéo, une série de vidéos, ou d'essayer un nouveau style. Montre les modèles, pose toutes les questions en un seul tour, écrit un brief à valider, puis encadre la production, la relecture, la livraison et les retours. Rien n'est fabriqué avant la validation du brief.
+description: Cadrage et production des vidéos AgroBoom (outils agroboom-videos et lemo-opuscar). À utiliser dès que l'utilisateur demande une vidéo, un short, une animation, un tutoriel, une fiche, une alerte ou une annonce en vidéo, une nouvelle version d'une vidéo, une série de vidéos, ou d'essayer un nouveau style. Montre les modèles, pose toutes les questions en un seul tour, écrit un brief à valider, puis encadre la production, la relecture, la livraison et les retours. Rien n'est fabriqué avant la validation du brief.
 ---
 
 # Vidéos AgroBoom : du besoin à la livraison
 
 **Principe :** aucune voix, aucune image, aucun code de film avant un **brief validé** par l'utilisateur
 (« Je valide »). On parle français. On ne devine pas un besoin : on le fait décrire, on propose, on fait valider.
+
+## Emplacements (à résoudre une fois par session, avant tout)
+
+Les chemins de ce skill s'écrivent `<AGROBOOM_VIDEOS>` (outil et galeries, obligatoire) et `<LEMO_OPUSCAR>` (outil des
+styles dessinés, facultatif). Les trouver dans cet ordre, puis les utiliser partout :
+1. les variables d'environnement `AGROBOOM_VIDEOS` et `LEMO_OPUSCAR`, si elles existent ;
+2. si ce fichier est lu depuis un dépôt (`<dépôt>/.claude/skills/agroboom-video/`) : ce dépôt, et l'autre outil dans
+   un dossier voisin du même parent (`../agroboom-videos`, `../lemo-opuscar`) ;
+3. les emplacements habituels du PC d'origine : `N:\dev\agroboom-videos` et `N:\dev\lemo-opuscar` ;
+4. sinon chercher un dossier qui contient `filmer.mjs` + `scripts.mjs` (agroboom-videos) ou `AGENTS.md` + `core/render/`
+   (lemo-opuscar) ; en dernier recours, demander le chemin **une fois**, puis proposer de définir la variable
+   d'environnement pour les sessions suivantes.
+Si lemo-opuscar est introuvable : ne proposer que les modèles agroboom-videos, et dire qu'on peut l'installer
+(`git clone https://github.com/lemomo-ai/lemo-opuscar`). Les scripts des films lisent les mêmes variables
+(`AGROBOOM_VIDEOS`, avec le chemin du PC d'origine par défaut).
 
 **Fichiers de ce skill** (à lire au moment indiqué, pas avant) :
 
@@ -30,8 +45,9 @@ En cas de doute entre complet et court, demander en une phrase.
 
 ## 1. S'informer avant de questionner
 
-- Lire `N:\dev\agroboom-videos\modeles\README.md` (les modèles, leurs aperçus, à quoi ils servent, le temps de fabrication).
-- Chercher un brief existant sur le même sujet (`N:\dev\agroboom-videos\briefs\`, `N:\dev\lemo-opuscar\films\*\brief.md`) :
+- Lire `<AGROBOOM_VIDEOS>\modeles\README.md` : les modèles de vidéos, et la **base d'éléments 3D** (cultures, sols,
+  objets) avec leurs planches dans `modeles\elements\`.
+- Chercher un brief existant sur le même sujet (`<AGROBOOM_VIDEOS>\briefs\`, `<LEMO_OPUSCAR>\films\*\brief.md`) :
   ne pas reposer ce qui est déjà décidé ; une série reprend les choix de sa première vidéo.
 - Sujet lié à l'app (fonctions, nouveautés) : vérifier les faits dans les dépôts (commits, specs) et leur statut
   réel (en production, ou seulement sur la branche de développement).
@@ -41,8 +57,8 @@ En cas de doute entre complet et court, demander en une phrase.
 
 - Choisir les 2 ou 3 modèles qui servent le mieux le **but** de la vidéo (pas seulement le sujet) ; en recommander un
   et dire pourquoi en une ligne.
-- Ouvrir leurs planches : `start "" "N:\dev\agroboom-videos\modeles\<fichier>.jpg"` ; donner le chemin de la vidéo
-  d'exemple dans `N:\dev\agroboom-videos\output\`.
+- Ouvrir leurs planches : `start "" "<AGROBOOM_VIDEOS>\modeles\<fichier>.jpg"` ; donner le chemin de la vidéo
+  d'exemple dans `<AGROBOOM_VIDEOS>\output\`.
 - Style lemo-opuscar jamais essayé : donner le lien de sa démo (https://lemomo-ai.github.io/lemo-opuscar/), dire
   qu'il faudra des images de contrôle avant le film, et le temps prévu. Styles marqués ✦ : impossibles sans
   générateur d'images, le dire.
@@ -60,8 +76,8 @@ le dire tout de suite avec une alternative.
 
 ## 4. Écrire le brief et le faire valider
 
-- Copier `templates/brief.md` vers `N:\dev\agroboom-videos\briefs\<nom>.md` (outil agroboom-videos) ou
-  `N:\dev\lemo-opuscar\films\<nom>\brief.md` (lemo-opuscar), et tout remplir : rien ne reste « à définir ».
+- Copier `templates/brief.md` vers `<AGROBOOM_VIDEOS>\briefs\<nom>.md` (outil agroboom-videos) ou
+  `<LEMO_OPUSCAR>\films\<nom>\brief.md` (lemo-opuscar), et tout remplir : rien ne reste « à définir ».
 - Le texte de la voix est écrit **phrase par phrase**, avec la durée estimée (≈ 2,3 mots par seconde) : la somme doit
   tenir dans la durée demandée, sinon couper ou proposer plus long.
 - Envoyer un résumé de 8 à 12 lignes (but, public, modèle, durée, diffusion, voix, présentation, points sensibles)
