@@ -115,6 +115,8 @@ function materiauxAgro() {
       side: THREE.DoubleSide }),
     Champ: new THREE.MeshStandardMaterial({ ...sol('red_dirt_mud_01', 6), normalScale: new THREE.Vector2(1.2, 1.2) }),
     Craquele: new THREE.MeshStandardMaterial({ ...sol('dry_ground_01', 4), normalScale: new THREE.Vector2(1.4, 1.4) }),
+    Laterite: new THREE.MeshStandardMaterial({ ...sol('red_laterite_soil_stones', 4), normalScale: new THREE.Vector2(1.3, 1.3) }),
+    Dior: new THREE.MeshStandardMaterial({ ...sol('farm_soil', 4), normalScale: new THREE.Vector2(1.2, 1.2) }),
     Gaine: new THREE.MeshPhysicalMaterial({ color: '#101010', roughness: 0.38, clearcoat: 0.4, clearcoatRoughness: 0.3 }),
     Goutteur: new THREE.MeshPhysicalMaterial({ color: '#1f7a40', roughness: 0.4, clearcoat: 0.3 }),
     Reservoir: new THREE.MeshPhysicalMaterial({ color: '#1b5e8c', roughness: 0.45, clearcoat: 0.3 }),
