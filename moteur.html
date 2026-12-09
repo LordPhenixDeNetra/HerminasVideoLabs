@@ -10,6 +10,7 @@
   body { background: var(--fond1); color: #fff; }
   .theme-fiche { --fond1: #0E4A2A; --fond2: #1B7A46; --accent: #E8A93F; --carte: rgba(255,255,255,.10); }
   .theme-alerte { --fond1: #2A0E0B; --fond2: #6E1E17; --accent: #FF8A3D; --carte: rgba(255,255,255,.09); }
+  .theme-app { --fond1: #0C110E; --fond2: #17311F; --accent: #52BE80; --carte: rgba(255,255,255,.09); }  /* couleurs de l'app */
   .theme-eau { --fond1: #0B3550; --fond2: #1E7FA8; --accent: #FFD166; --carte: rgba(255,255,255,.10); }
   #fond { position: absolute; inset: 0; background: linear-gradient(160deg, var(--fond2), var(--fond1) 70%); }
   .bulle { position: absolute; border-radius: 50%; filter: blur(60px); opacity: .35; background: var(--accent); }
@@ -48,6 +49,8 @@
     rgba(0,0,0,0) 62%, rgba(0,0,0,.55) 100%); }
   .s3d .el { position: relative; }
   .s3d .titre { font-size: 96px; text-shadow: 0 6px 28px rgba(0,0,0,.55); }
+  .theme-app .s3d .voile { background: linear-gradient(180deg, rgba(8,12,10,.82) 0%, rgba(8,12,10,.45) 22%, rgba(0,0,0,0) 36%); }
+  .theme-app .s3d .titre .surligne { color: #7FE0A5; }
   #soustitre { position: absolute; left: 60px; right: 60px; bottom: 240px; z-index: 6; text-align: center;
     font-size: 60px; font-weight: 800; line-height: 1.25; }
   #soustitre span { background: rgba(0,0,0,.6); padding: 10px 24px; border-radius: 20px; box-decoration-break: clone;

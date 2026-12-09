@@ -79,4 +79,28 @@ export const SCRIPTS = {
         voix: 'Calculez le coût de votre installation dans Mes projets, sur l’application AgroBoom.' },
     ],
   },
+  // Brief : briefs/paillage.md (validé le 2026-12-09) — couleurs de l'app, musique calme, voix −4 %, fin logo seul.
+  'paillage': {
+    theme: 'app', musique: 'calme', debit: '-4%', sousTitres: false, fond3d: { plan: 'paillage', p: 0.95 },
+    scenes: [
+      { type: 'scene3d', plan: 'parcelle-seche', duree: 4, surtitre: 'Saison sèche', titre: 'Un sol nu *perd son eau*',
+        voix: 'En saison sèche, un sol nu perd son eau en quelques jours.' },
+      { type: 'scene3d', plan: 'coupe-seche', duree: 4, surtitre: 'Évaporation', titre: 'Le soleil et le vent *l’aspirent*',
+        voix: 'Le soleil et le vent la font s’évaporer.' },
+      { type: 'titre', duree: 3.5, icone: 'layers', surtitre: 'La solution', titre: 'Le *paillage*', sous: 'Couvrir le sol',
+        voix: 'La solution : couvrir le sol. C’est le paillage.' },
+      { type: 'liste', duree: 5, icone: 'wheat', titre: 'Avec *quoi* ?', pas: 1.2, items: [
+        ['wheat', 'De la paille'], ['leaf', 'Des feuilles sèches'], ['tally-4', 'Des tiges de mil'],
+      ], voix: 'Utilisez de la paille, des feuilles sèches ou des tiges de mil.' },
+      { type: 'scene3d', plan: 'paillage', duree: 6, surtitre: '5 à 10 cm', titre: 'Sans toucher *la tige*',
+        voix: 'Étalez une couche de cinq à dix centimètres, sans toucher la tige des plants.' },
+      { type: 'scene3d', plan: 'coupe-comparee', duree: 5, surtitre: 'Avec paille · sans paille', titre: 'Le sol *reste humide*',
+        voix: 'Sous la paille, le sol reste humide bien plus longtemps.' },
+      { type: 'liste', duree: 4, icone: 'sprout', titre: 'Moins de *travail*', pas: 1.0, items: [
+        ['droplet-off', 'Moins d’arrosage'], ['ban', 'Moins de mauvaises herbes'],
+      ], voix: 'Moins d’arrosage, moins de mauvaises herbes.' },
+      { type: 'fin', duree: 3.5, titre: 'Couvrez le sol', texte: 'il garde son eau',
+        voix: 'Couvrez le sol : il garde son eau.' },
+    ],
+  },
 };
