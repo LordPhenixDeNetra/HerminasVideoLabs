@@ -175,6 +175,12 @@ bpy.ops.object.join()
 objet_actif().name = "Reservoir"
 bpy.ops.object.shade_smooth()
 
+# --- Cultures de la base d'éléments (3d/cultures.py) ---------------------------------------------------------------
+import sys
+sys.path.insert(0, ICI)
+import cultures
+cultures.construire(feuille, materiau, objet_actif)
+
 os.makedirs(os.path.join(ICI, "modeles"), exist_ok=True)
 sortie = os.path.join(ICI, "modeles", "agro.glb")
 bpy.ops.export_scene.gltf(filepath=sortie, export_format="GLB", export_apply=True, export_yup=True)

@@ -8,3 +8,4 @@ output/
 /*.jpg
 /*.wav
 3d/rendu/
+__pycache__/
