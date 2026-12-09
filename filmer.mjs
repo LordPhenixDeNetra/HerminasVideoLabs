@@ -129,12 +129,12 @@ for (const { nom: cle, sortie: nom, dossier } of versions) {
         ffmpeg(['-i', brut, '-af', NETTOYAGE, '-ar', '44100', '-ac', '1', f]);
         humaines++;
       } else {
-        execFileSync('.venv/Scripts/edge-tts', ['--voice', VOIX, '--rate=+4%', '--text', s.voix, '--write-media', f + '.mp3']);
+        execFileSync('.venv/Scripts/edge-tts', ['--voice', VOIX, `--rate=${script.debit ?? '+4%'}`, '--text', s.voix, '--write-media', f + '.mp3']);
         ffmpeg(['-i', f + '.mp3', f]);
       }
       const d = duree(f);
       s.duree = Math.max(s.duree, DEBUT_VOIX + d + MARGE_FIN);
-      if (s.type === 'scene3d') s.sousTitres = sousTitres(s.voix, DEBUT_VOIX, d);
+      if (s.type === 'scene3d' && script.sousTitres !== false) s.sousTitres = sousTitres(s.voix, DEBUT_VOIX, d);   // sousTitres: false → aucun dans l'image
       pistes.push({ f, a: t + DEBUT_VOIX });
     }
     t += s.duree;
